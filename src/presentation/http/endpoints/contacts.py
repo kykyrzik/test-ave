@@ -21,6 +21,7 @@ contacts_router = APIRouter(
 @contacts_router.get(
     "/get-address",
     status_code=status.HTTP_200_OK,
+    response_model=Address,
     responses={
         status.HTTP_404_NOT_FOUND: {"model": NotFoundError},
         status.HTTP_422_UNPROCESSABLE_CONTENT: {"model": UnprocessableContentError}
