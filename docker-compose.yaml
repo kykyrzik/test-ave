@@ -1,0 +1,32 @@
+services:
+  api:
+    container_name: service.ave-api
+    build: .
+    volumes:
+    - ./:/usr/src/
+    working_dir: /usr/src
+    command: sh -c 'python -m src'
+    restart: always
+    ports:
+      - "8888:8888"
+    env_file:
+      - ./.env
+    depends_on:
+      redis:
+        condition: service_started
+    networks:
+      - service.redis.network
+
+  redis:
+    image: redis:latest
+    restart: always
+    container_name: service.ave-redis
+    networks:
+      service.redis.network:
+        aliases:
+          - redis
+
+networks:
+  service.redis.network:
+    driver: bridge
+    name: redis
