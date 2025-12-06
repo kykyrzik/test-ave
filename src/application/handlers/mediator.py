@@ -1,7 +1,7 @@
 from collections.abc import Callable, Generator
 from typing import Any, Generic, TypeVar, cast
 
-from src.presentation.http.handlers.commands.base import QT, RT, CommandProtocol
+from src.application.handlers.base import QT, RT, CommandProtocol
 
 CommandType = TypeVar("CommandType", bound=CommandProtocol)
 

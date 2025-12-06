@@ -4,9 +4,9 @@ from fastapi import FastAPI
 
 from src.infra.redis.redis import RedisCache, get_redis
 from src.infra.config_loader import Settings
-from src.presentation.http.handlers.commands import CommandMediatorProtocol
-from src.presentation.http.handlers.commands.mediator import CommandMediator
-from src.presentation.http.handlers.commands.setup import setup_command_mediator
+from src.application.handlers.commands import CommandMediatorProtocol
+from src.application.handlers.mediator import CommandMediator
+from src.application.handlers.commands import setup_command_mediator
 
 DependencyType = TypeVar("DependencyType")
 

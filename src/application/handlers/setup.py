@@ -1,9 +1,9 @@
 from collections.abc import Callable
 from typing import Any
 
-from src.presentation.http.handlers.commands import _predict_dependency_or_raise, get_query_commands
-from src.presentation.http.handlers.commands import CommandProtocol
-from src.presentation.http.handlers.commands.mediator import CommandMediator
+from src.application.handlers.commands import _predict_dependency_or_raise, get_query_commands
+from src.application.handlers.commands import CommandProtocol
+from src.application.handlers.mediator import CommandMediator
 
 
 def create_command_lazy(

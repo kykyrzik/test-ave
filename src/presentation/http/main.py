@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from src.presentation.http.common.exception import setup_exception_handlers
 from src.presentation.http.common.serializers.orjson import ORJSONResponse
 from src.infra.config_loader import Settings
 from src.presentation.http.dependency import setup_dependencies
@@ -24,5 +25,6 @@ def init_app(settings: Settings) -> FastAPI:
         redoc_url="/api/redoc",
         openapi_url="/api/openapi.json",
     )
+    setup_exception_handlers(app)
     setup_dependencies(app, settings)
     return app

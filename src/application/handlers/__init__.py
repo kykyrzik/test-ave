@@ -2,12 +2,17 @@ import inspect
 from asyncio import Protocol
 from typing import Any, get_overloads, get_type_hints, get_origin, get_args
 
+from src.application.address.dto import Address
 from src.application.common import dto
-from src.presentation.http.handlers.commands.base import CommandProtocol, RT, QT, Command
-from src.presentation.http.handlers.commands.mediator import CommandType, AwaitableProxy
+from src.application.handlers.base import CommandProtocol, RT, QT, Command
+from src.application.handlers.mediator import CommandType, AwaitableProxy
+from src.application.contacts.commands.get_contacts import GetAddressQuery, GetTableContractorCommand
+
 
 
 class CommandMediatorProtocol(Protocol):
+    def send(self, query: GetAddressQuery) -> AwaitableProxy[GetTableContractorCommand, Address]:
+        ...
     def send(self, query: QT, **kwargs: Any) -> AwaitableProxy[CommandType, RT]: ...
 
 
