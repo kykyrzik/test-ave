@@ -3,7 +3,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-async def get_path_to_root():
+def get_path_to_root():
     return Path(__file__).parent.parent.parent
 
 

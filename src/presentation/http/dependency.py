@@ -4,9 +4,9 @@ from fastapi import FastAPI
 
 from src.infra.redis.redis import RedisCache, get_redis
 from src.infra.config_loader import Settings
-from src.application.handlers.commands import CommandMediatorProtocol
+from src.application.handlers import CommandMediatorProtocol
 from src.application.handlers.mediator import CommandMediator
-from src.application.handlers.commands import setup_command_mediator
+from src.application.handlers.setup import setup_command_mediator
 
 DependencyType = TypeVar("DependencyType")
 
@@ -25,7 +25,7 @@ def setup_dependencies(app: FastAPI, settings: Settings) -> None:
     setup_command_mediator(
         mediator,
         settings=settings,
-        cache=redis
+        redis=redis
     )
 
     app.dependency_overrides[CommandMediatorProtocol] = singleton(mediator)

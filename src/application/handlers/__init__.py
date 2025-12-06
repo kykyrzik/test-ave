@@ -1,19 +1,30 @@
 import inspect
 from asyncio import Protocol
-from typing import Any, get_overloads, get_type_hints, get_origin, get_args
+from typing import Any, get_overloads, get_type_hints, get_origin, get_args, overload
 
 from src.application.address.dto import Address
 from src.application.common import dto
 from src.application.handlers.base import CommandProtocol, RT, QT, Command
 from src.application.handlers.mediator import CommandType, AwaitableProxy
 from src.application.contacts.commands.get_address_with_contact import GetAddressQuery, GetAddressWithContactCommand
-from src.application.contacts.commands.set_address_by_contact import SetAddressByContactCommand, SetAddressQuery
+from src.application.contacts.commands.set_address_by_contact import SetAddressByContactCommand, SetAddressByContactQuery
+from src.application.contacts.commands.delete_address_by_contact import DeleteAddressByContactQuery, DeleteAddressByContactCommand
+from src.application.contacts.commands.update_address_by_contact import UpdateAddressByContactQuery, UpdateAddressByContactCommand
 
 
 class CommandMediatorProtocol(Protocol):
+    @overload
     def send(self, query: GetAddressQuery) -> AwaitableProxy[GetAddressWithContactCommand, Address]:
         ...
-    def send(self, query: SetAddressQuery) -> AwaitableProxy[SetAddressByContactCommand, None]:
+    @overload
+    def send(self, query: SetAddressByContactQuery) -> AwaitableProxy[SetAddressByContactCommand, None]:
+        ...
+
+    @overload
+    def send(self, query: UpdateAddressByContactQuery) -> AwaitableProxy[UpdateAddressByContactCommand, None]:
+        ...
+    @overload
+    def send(self, query: DeleteAddressByContactQuery) -> AwaitableProxy[DeleteAddressByContactCommand, None]:
         ...
     def send(self, query: QT, **kwargs: Any) -> AwaitableProxy[CommandType, RT]: ...
 
