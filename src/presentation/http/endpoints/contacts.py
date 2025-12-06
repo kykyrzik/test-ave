@@ -34,7 +34,7 @@ contacts_router = APIRouter(
     }
 )
 async def get_address_with_contact(
-        body: GetAddressQuery,
+        body: Annotated[GetAddressQuery, Depends()],
         mediator: Annotated[CommandMediatorProtocol, Depends(Stub(CommandMediatorProtocol))]
 ) -> OkResponse[Address]:
     result = await mediator.send(body)
