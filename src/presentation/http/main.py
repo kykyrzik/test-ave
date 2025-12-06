@@ -1,0 +1,26 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from src.presentation.http.common.serializers.orjson import ORJSONResponse
+from src.infra.config_loader import Settings, load_setting
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    yield
+    if hasattr(app.state, "engine"):
+        await app.state.engine.dispose()
+
+
+def init_app(settings: Settings) -> FastAPI:
+    app = FastAPI(
+        title="test-ave",
+        lifespan=lifespan,
+        default_response_class=ORJSONResponse,
+        docs_url="/api/docs",
+        redoc_url="/api/redoc",
+        openapi_url="/api/openapi.json",
+    )
+    return app
