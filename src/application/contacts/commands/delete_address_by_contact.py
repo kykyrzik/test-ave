@@ -23,6 +23,6 @@ class DeleteAddressByContactCommand(Command[DeleteAddressByContactQuery, None]):
 
         result = await self._redis.get_single(phone)
         if not result:
-            raise ConflictError("По данному номеру телефона адрес не найден")
+            raise NotFoundError("По данному номеру телефона адрес не найден")
         else:
             await self._redis.delete(phone)

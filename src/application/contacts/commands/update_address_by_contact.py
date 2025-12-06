@@ -23,7 +23,7 @@ class UpdateAddressByContactCommand(Command[UpdateAddressByContactQuery, None]):
         phone = query.contacts.phone
 
         result = await self._redis.get_single(phone)
-        if result is not None:
-            raise NotFoundError("Данный номер уже занят")
+        if result is  None:
+            raise NotFoundError("По данному номеру телефона адрес не найден")
         else:
             await self._redis.set_single(phone, query.address.address)

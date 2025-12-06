@@ -72,12 +72,12 @@ async def update_address_by_contact(
         body: Address,
         mediator: Annotated[CommandMediatorProtocol, Depends(Stub(CommandMediatorProtocol))]
 ) -> None:
-    await mediator.send(UpdateAddressByContactQuery(contact=contact, address=body))
+    await mediator.send(UpdateAddressByContactQuery(contacts=contact, address=body))
 
 
 @contacts_router.delete(
     "/delete-address",
-    status_code=status.HTTP_200_OK,
+    status_code=status.HTTP_204_NO_CONTENT,
     responses={
         status.HTTP_409_CONFLICT: {"model": NotFoundError},
         status.HTTP_422_UNPROCESSABLE_CONTENT: {"model": UnprocessableContentError}
@@ -85,7 +85,7 @@ async def update_address_by_contact(
     }
 )
 async def delete_address_by_contact(
-        contact: Annotated[Contacts, Depends()],
+        contacts: Annotated[Contacts, Depends()],
         mediator: Annotated[CommandMediatorProtocol, Depends(Stub(CommandMediatorProtocol))]
-) -> None:
-    await mediator.send(DeleteAddressByContactQuery(contact=contact))
+):
+    await mediator.send(DeleteAddressByContactQuery(contacts=contacts))
