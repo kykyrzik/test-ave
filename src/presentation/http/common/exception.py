@@ -9,13 +9,15 @@ from src.presentation.http.common.serializers.orjson import ORJSONResponse
 from src.application.common.exceptions import (
     AppException,
     NotFoundError,
-    UnprocessableContentError
+    UnprocessableContentError, ConflictError
 )
 
 
 def setup_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(NotFoundError, error_handler(status_code=status.HTTP_404_NOT_FOUND))
     app.add_exception_handler(UnprocessableContentError, error_handler(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT))
+    app.add_exception_handler(ConflictError, error_handler(status_code=status.HTTP_409_CONFLICT))
+
 
 def error_handler(
         status_code: int,

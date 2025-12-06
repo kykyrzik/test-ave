@@ -33,3 +33,6 @@ class NotFoundError(DetailedError):
 
 class UnprocessableContentError(DetailedError):
     pass
+
+class ConflictError(DetailedError):
+    pass

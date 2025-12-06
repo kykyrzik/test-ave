@@ -11,27 +11,17 @@ class GetAddressQuery(Contacts):
     ...
 
 
-class GetTableContractorCommand(Command[GetAddressQuery, Address]):
-    __slots__ = ("redis",)
+class GetAddressWithContactCommand(Command[GetAddressQuery, Address]):
+    __slots__ = ("_redis",)
 
     def __init__(self, redis: RedisCache) -> None:
         self._redis = redis
 
     async def execute(self, query: GetAddressQuery, **kwargs: Any) -> Address:
         phone = query.phone
-        phone = phone.strip()
-
-        if phone.startswith("+"):
-            phone = phone[1:]
-
-        if not phone.isdigit():
-            raise UnprocessableContentError("В номере телефона должны быть только цифры")
-
-        if not (10 <= len(phone) <= 15):
-            raise UnprocessableContentError("Номер телефона должен содержать от 10 до 15 цифр")
 
         result = await self._redis.get_single(phone)
 
-        if result:
+        if not result:
             raise NotFoundError("По данному номеру телефона адрес не найден")
         return Address(address=result)

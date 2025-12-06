@@ -6,12 +6,14 @@ from src.application.address.dto import Address
 from src.application.common import dto
 from src.application.handlers.base import CommandProtocol, RT, QT, Command
 from src.application.handlers.mediator import CommandType, AwaitableProxy
-from src.application.contacts.commands.get_contacts import GetAddressQuery, GetTableContractorCommand
-
+from src.application.contacts.commands.get_address_with_contact import GetAddressQuery, GetAddressWithContactCommand
+from src.application.contacts.commands.set_address_by_contact import SetAddressByContactCommand, SetAddressQuery
 
 
 class CommandMediatorProtocol(Protocol):
-    def send(self, query: GetAddressQuery) -> AwaitableProxy[GetTableContractorCommand, Address]:
+    def send(self, query: GetAddressQuery) -> AwaitableProxy[GetAddressWithContactCommand, Address]:
+        ...
+    def send(self, query: SetAddressQuery) -> AwaitableProxy[SetAddressByContactCommand, None]:
         ...
     def send(self, query: QT, **kwargs: Any) -> AwaitableProxy[CommandType, RT]: ...
 

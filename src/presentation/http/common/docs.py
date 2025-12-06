@@ -9,3 +9,6 @@ class NotFoundError(BaseDoc):
 
 class UnprocessableContentError(BaseDoc):
     pass
+
+class ConflictError(BaseDoc):
+    pass
