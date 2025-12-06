@@ -24,6 +24,6 @@ class SetAddressByContactCommand(Command[SetAddressByContactQuery, None]):
 
         result = await self._redis.get_single(phone)
         if result is not None:
-            raise ConflictError("Данный номер существует")
+            raise ConflictError("Данный номер уже занят")
         else:
             await self._redis.set_single(phone, query.address.address)
